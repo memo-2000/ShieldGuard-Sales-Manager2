@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#062f2b">\n  <meta name="apple-mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="description" content="ShieldGuard Sales Manager">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>ShieldGuard | إدارة المبيعات</title>
+</head>
+<body>
+  <div id="login" class="login-wrap">
+    <div class="login-card">
+      <img class="logo" src="assets/shieldguard-logo.webp" alt="ShieldGuard">
+      <h1>إدارة المبيعات</h1>
+      <p>سجّل الدخول إلى نظام ShieldGuard</p>
+      <form id="loginForm">
+        <label>كلمة المرور</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required>
+        <button class="primary" type="submit">دخول</button>
+      </form>
+      <small>أول تشغيل: كلمة المرور الافتراضية <b>1234</b> — غيّرها من الإعدادات فورًا.</small>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><img src="assets/shieldguard-logo.webp" alt=""><span>ShieldGuard</span></div>
+      <nav>
+        <button class="nav active" data-page="dashboard">لوحة التحكم</button>
+        <button class="nav" data-page="sale">تسجيل عملية بيع</button>
+        <button class="nav" data-page="sales">سجل المبيعات</button>
+        <button class="nav" data-page="customers">العملاء وكشوف الحساب</button>
+        <button class="nav" data-page="collections">التحصيلات</button>
+        <button class="nav" data-page="reports">التقارير</button>
+        <button class="nav" data-page="settings">الإعدادات</button>
+      </nav>
+      <div class="side-note">نسخة أولية — الحفظ المحلي مفعّل</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">SHIELDGUARD PEST CONTROL</span><h2 id="pageTitle">لوحة التحكم</h2></div>
+        <button id="logout" class="outline">تسجيل الخروج</button>
+      </header>
+
+      <section id="dashboard" class="page">
+        <div class="stats">
+          <article class="stat"><span>إجمالي المبيعات</span><strong id="statSales">0 ج.م</strong></article>
+          <article class="stat"><span>إجمالي المحصل</span><strong id="statPaid">0 ج.م</strong></article>
+          <article class="stat"><span>المديونيات المتبقية</span><strong id="statDebt">0 ج.م</strong></article>
+          <article class="stat"><span>عدد العمليات</span><strong id="statCount">0</strong></article>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>المديونيات المستحقة والمتأخرة</h3><span class="muted">تظهر هنا لمتابعتها يوميًا</span></div>
+          <div id="dueList" class="table-wrap"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>أحدث عمليات البيع</h3><button class="text-btn" data-goto="sales">عرض الكل</button></div>
+          <div id="recentSales" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="sale" class="page hidden">
+        <div class="panel form-panel">
+          <h3>تسجيل عملية بيع جديدة</h3>
+          <form id="saleForm" class="form-grid">
+            <label>اسم العميل<input id="saleCustomer" list="customerOptions" required placeholder="اكتب اسم العميل"></label>
+            <datalist id="customerOptions"></datalist>
+            <label>رقم الهاتف<input id="salePhone" inputmode="tel" placeholder="رقم هاتف العميل"></label>
+            <label>المنتج<select id="product" required>
+              <option value="">اختر المنتج</option>
+              <option>Safelite أزرق - حشرات طائرة</option>
+              <option>Safelite برتقالي - حشرات زاحفة</option>
+              <option>طعوم قوارض</option><option>كراسات لاصقة</option>
+              <option>جل صراصير</option><option>جل أبراص</option>
+            </select></label>
+            <label>الكمية<input id="quantity" type="number" min="1" step="1" value="1" required></label>
+            <label>سعر الوحدة (ج.م)<input id="unitPrice" type="number" min="0" step="0.01" required placeholder="أدخل السعر"></label>
+            <label>نوع الخصم<select id="discountType"><option value="none">بدون خصم</option><option value="amount">مبلغ ثابت</option><option value="percent">نسبة مئوية</option></select></label>
+            <label>قيمة الخصم<input id="discountValue" type="number" min="0" step="0.01" value="0"></label>
+            <label>نوع البيع<select id="saleType"><option value="cash">نقدي</option><option value="credit">آجل</option></select></label>
+            <label id="dueDateWrap" class="hidden">تاريخ الاستحقاق<input id="dueDate" type="date"></label>
+            <div class="total-box"><span>الإجمالي بعد الخصم</span><strong id="saleTotal">0.00 ج.م</strong></div>
+            <button class="primary span-all" type="submit">حفظ عملية البيع</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="sales" class="page hidden"><div class="panel"><h3>سجل المبيعات</h3><div id="salesTable" class="table-wrap"></div></div></section>
+      <section id="customers" class="page hidden">
+        <div class="panel"><h3>العملاء</h3><form id="customerForm" class="inline-form"><input id="newCustomer" placeholder="اسم العميل" required><input id="newPhone" placeholder="رقم الهاتف"><button class="primary">إضافة عميل</button></form><div id="customersTable" class="table-wrap"></div></div>
+        <div class="panel"><h3>كشف حساب العميل</h3><label>اختر العميل<select id="statementCustomer"><option value="">اختر عميلًا</option></select></label><div id="statement"></div></div>
+      </section>
+      <section id="collections" class="page hidden"><div class="panel"><h3>تسجيل تحصيل</h3><form id="collectionForm" class="form-grid"><label>العملية الآجلة<select id="collectionSale" required></select></label><label>مبلغ التحصيل (ج.م)<input id="collectionAmount" type="number" min="0.01" step="0.01" required></label><button class="primary span-all">تسجيل التحصيل</button></form><div id="collectionsTable" class="table-wrap"></div></div></section>
+      <section id="reports" class="page hidden"><div class="stats"><article class="stat"><span>مبيعات اليوم</span><strong id="todaySales">0</strong></article><article class="stat"><span>مبيعات الشهر</span><strong id="monthSales">0</strong></article><article class="stat"><span>مبيعات السنة</span><strong id="yearSales">0</strong></article></div><div class="panel"><h3>المبيعات حسب المنتج</h3><div id="productReport" class="table-wrap"></div></div><div class="actions"><button class="primary" id="exportCsv">تصدير Excel (CSV)</button><button class="outline" id="printReport">طباعة / حفظ PDF</button></div></section>
+      <section id="settings" class="page hidden"><div class="panel"><h3>إعدادات الأمان</h3><form id="passwordForm" class="form-grid"><label>كلمة المرور الحالية<input id="oldPassword" type="password" required></label><label>كلمة المرور الجديدة<input id="newPassword" type="password" minlength="6" required></label><button class="primary span-all">تغيير كلمة المرور</button></form></div><div class="panel"><h3>النسخ الاحتياطي</h3><p class="muted">يمكنك تنزيل نسخة من بياناتك المحلية. المزامنة السحابية تحتاج ربط مشروع Supabase وإعداد مفاتيح الوصول.</p><button id="backup" class="outline">تنزيل نسخة احتياطية JSON</button><label class="file-label">استعادة نسخة احتياطية<input id="restore" type="file" accept="application/json"></label><div class="notice">لا تضع مفاتيح Supabase السرية داخل ملفات الواجهة. إعداد الربط السحابي موضح في ملف README.</div></div></section>
+      <footer>ShieldGuard Sales Manager · نسخة أولية</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
